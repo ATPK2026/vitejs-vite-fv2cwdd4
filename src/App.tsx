@@ -8,11 +8,11 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 const PLAYER_CODE = "padel2026";
 const ADMIN_CODE = "admin2026";
 
+// NY STRUKTUR: 3 Divisioner med A, B og C puljer
 const DIVISIONS = [
-  { id: '1A', name: 'Division 1 (A)' }, { id: '1B', name: 'Division 1 (B)' },
-  { id: '2A', name: 'Division 2 (A)' }, { id: '2B', name: 'Division 2 (B)' },
-  { id: '3A', name: 'Division 3 (A)' }, { id: '3B', name: 'Division 3 (B)' },
-  { id: '4', name: 'Division 4' }, { id: '5', name: 'Division 5' }
+  { id: '1A', name: 'Division 1 - Pulje A' }, { id: '1B', name: 'Division 1 - Pulje B' }, { id: '1C', name: 'Division 1 - Pulje C' },
+  { id: '2A', name: 'Division 2 - Pulje A' }, { id: '2B', name: 'Division 2 - Pulje B' }, { id: '2C', name: 'Division 2 - Pulje C' },
+  { id: '3A', name: 'Division 3 - Pulje A' }, { id: '3B', name: 'Division 3 - Pulje B' }, { id: '3C', name: 'Division 3 - Pulje C' }
 ];
 
 export default function PadelApp() {
@@ -195,28 +195,14 @@ export default function PadelApp() {
       </header>
 
       <main style={{ padding: '20px', maxWidth: '500px', margin: '0 auto' }}>
-        
         {activeTab === 'home' && (
           <div style={{ textAlign: 'center' }}>
             <h2 style={{ marginBottom: '20px' }}>Velkommen 👋</h2>
-            
-            <div 
-              onClick={() => setIsNewsExpanded(!isNewsExpanded)}
-              style={{ 
-                background: '#111', padding: '20px', borderRadius: '15px', border: '1px solid #333', textAlign: 'left', marginBottom: '20px',
-                cursor: 'pointer', position: 'relative', overflow: 'hidden',
-                maxHeight: isNewsExpanded ? 'none' : '120px', transition: 'max-height 0.3s ease-out'
-              }}
-            >
+            <div onClick={() => setIsNewsExpanded(!isNewsExpanded)} style={{ background: '#111', padding: '20px', borderRadius: '15px', border: '1px solid #333', textAlign: 'left', marginBottom: '20px', cursor: 'pointer', position: 'relative', overflow: 'hidden', maxHeight: isNewsExpanded ? 'none' : '120px', transition: 'max-height 0.3s ease-out' }}>
               <h3 style={{ marginTop: 0, color: '#00ff88', fontSize: '16px' }}>🔥 Nyheder</h3>
               <p style={{ fontSize: '14px', whiteSpace: 'pre-wrap', margin: 0, opacity: isNewsExpanded ? 1 : 0.8 }}>{newsText}</p>
-              {!isNewsExpanded && (
-                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '50px', background: 'linear-gradient(transparent, #111)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '5px', fontSize: '11px', color: '#00ff88', fontWeight: 'bold' }}>
-                  KLIK FOR AT LÆSE MERE...
-                </div>
-              )}
+              {!isNewsExpanded && <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '50px', background: 'linear-gradient(transparent, #111)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '5px', fontSize: '11px', color: '#00ff88', fontWeight: 'bold' }}>KLIK FOR AT LÆSE MERE...</div>}
             </div>
-
             <div style={{ background: '#111', padding: '20px', borderRadius: '15px', border: '1px solid #333', textAlign: 'left', marginBottom: '20px' }}>
               <h3 style={{ marginTop: 0, color: '#00d0ff' }}>📅 Programsat</h3>
               {scheduledMatches.length === 0 ? <p style={{fontSize: '11px', color: '#666'}}>Ingen planlagte kampe.</p> : 
@@ -224,7 +210,7 @@ export default function PadelApp() {
                   <div key={m.id} style={{ padding: '8px 0', borderBottom: '1px solid #222', fontSize: '12px' }}>
                     <span style={{color: '#00d0ff', fontWeight: 'bold'}}>{m.date}:</span> {m.t1Name} vs {m.t2Name}
                   </div>
-              ))}
+                ))}
             </div>
             <button onClick={() => setActiveTab('rules')} style={{ width: '100%', padding: '15px', background: '#222', borderRadius: '12px', marginBottom: '15px' }}>📖 Se Regler</button>
             <button onClick={() => setActiveTab('dashboard')} style={{ width: '100%', padding: '20px', background: '#fff', color: '#000', borderRadius: '15px', fontWeight: 'bold' }}>🏆 SE STILLING & KAMPE</button>
